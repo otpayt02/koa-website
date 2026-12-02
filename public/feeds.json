@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:18:43.552Z",
+  "generated_at": "2026-12-02T12:46:46.834Z",
   "sources": [
     "MCARI",
     "Karen News",
@@ -34,6 +34,11 @@
     },
     {
       "source": "Karen News",
+      "title": "Myanmar Junta Raids Scam Compounds in Myawaddy; Thai Authorities Arrest 41 Fleeing Workers",
+      "link": "https://karennews.org/2026/12/myanmar-junta-raids-scam-compounds-in-myawaddy-thai-authorities-arrest-41-fleeing-workers/"
+    },
+    {
+      "source": "Karen News",
       "title": "Scam Relocation Services Emerge Along Thai-Karen Border as Human Trafficking Continues",
       "link": "https://karennews.org/2026/11/scam-relocation-services-emerge-along-thai-karen-border-as-human-trafficking-continues/"
     },
@@ -61,11 +66,6 @@
       "source": "Karen News",
       "title": "KNU denies reports of Chinese nationals at southern Myanmar mine site, invites journalists to visit",
       "link": "https://karennews.org/2026/11/knu-denies-reports-of-chinese-nationals-at-southern-myanmar-mine-site-invites-journalists-to-visit/"
-    },
-    {
-      "source": "Karen News",
-      "title": "Myanmar workers in Singapore must show remittance records to renew passports",
-      "link": "https://karennews.org/2026/11/myanmar-workers-in-singapore-must-show-remittance-records-to-renew-passports/"
     }
   ]
 }
