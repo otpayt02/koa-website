@@ -1,0 +1,3 @@
+# Inbox item #1 (filed Dec 4, 2026)
+
+**EIN packet — unsent; TechSoup qualification pending.** The IRS-packet draft to Eh Nay Thaw (KOA's executive director) has been ready since Nov 12, 2026 and is still unsent — Oliver declined to send it again on Dec 3, 2026. Still needed for the full EIN packet: KOA's legal name and registered address exactly as the IRS has them, ideally the determination letter. TechSoup signup completed Nov 12, 2026 under op@koamerica.org; the org ('Karen Organization of America, Louisville, KY') shows **Qualification Pending**. This item gates most nonprofit funding and platform validation, so it sits in the Inbox as the brain's first open decision — only Oliver can send the draft.
