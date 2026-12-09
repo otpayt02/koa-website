@@ -7,7 +7,6 @@ import { KOAHomePillars } from "@/components/KOAHomePillars";
 import { isLang } from "@/components/i18n";
 import events from "@/content/events.json";
 import news from "@/content/news.json";
-import karenMessages from "@/messages/ksw.json";
 import "./home.css";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +41,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <div className="koa-home__seal"><SealAssembly rotation={0} /></div>
             </div>
             <h1 id="koa-home-title">Karen Organization of America</h1>
-            <p className="koa-home__karen-name" lang="ksw">{karenMessages.siteName}</p>
+            <p className="koa-home__karen-name" lang="ksw">ကညီကရၢအမဲရကၤ</p>
           </div>
           <div className="koa-home__hero-bottom">
             <p className="koa-home__tagline">Standing with the Karen community<br />in America and along the border.</p>

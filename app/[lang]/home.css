@@ -1,3 +1,60 @@
+body:has(.koa-home) .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 3.5rem;
+  padding: .4rem clamp(.8rem, 3vw, 2.75rem);
+  background: #070d19;
+  border-bottom: 1px solid rgb(232 199 140 / .34);
+}
+
+body:has(.koa-home) .site-header .brand,
+body:has(.koa-home) .site-header .header-actions,
+body:has(.koa-home) .site-header .language-toggle {
+  display: flex;
+  align-items: center;
+  gap: clamp(.4rem, 1.25vw, .9rem);
+}
+
+body:has(.koa-home) .site-header .brand img {
+  width: 36px;
+  height: 36px;
+}
+
+body:has(.koa-home) .site-header .language-toggle a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #f7f0e3;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+body:has(.koa-home) .site-header .language-toggle a[aria-current="page"] {
+  color: #e8c78c;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+body:has(.koa-home) .site-nav[data-open="true"] {
+  max-height: calc(100svh - 3.5rem);
+  overflow: auto;
+}
+
+@media (max-width: 600px) {
+  body:has(.koa-home) .site-header .brand small { display: none; }
+  body:has(.koa-home) .site-header .brand img { width: 27px; height: 27px; }
+  body:has(.koa-home) .site-header .menu-button { padding-inline: .55rem; }
+}
+
+@media (max-width: 380px) {
+  body:has(.koa-home) .site-header .brand strong { display: none; }
+}
+
 .koa-home {
   --koa-night: #070d19;
   --koa-ink: #111c2d;
@@ -47,7 +104,7 @@
   display: grid;
   grid-template-rows: 1fr auto;
   align-items: center;
-  padding: clamp(3rem, 8vh, 6rem) var(--koa-gutter) clamp(1.25rem, 4vh, 2.5rem);
+  padding: clamp(2rem, 5vh, 4rem) var(--koa-gutter) clamp(1.25rem, 4vh, 2.5rem);
   border-block-start: 1px solid var(--koa-line);
 }
 
@@ -59,7 +116,7 @@
 .koa-home__mark {
   position: relative;
   inline-size: min(100%, 58rem);
-  block-size: clamp(8rem, 33svh, 18rem);
+  block-size: clamp(8rem, 31svh, 17rem);
   margin-inline: auto;
 }
 
