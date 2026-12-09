@@ -141,3 +141,29 @@ body:not(:has(.koa-home)) .content-section h2 { margin-bottom: 1.5rem; }
 }
 @media (max-width: 380px) { body:not(:has(.koa-home)) .site-header .brand strong { display: none; } }
 @media (prefers-reduced-motion: reduce) { body:not(:has(.koa-home)) :is(a, button) { transition: none; } }
+
+body:not(:has(.koa-home)) .site-footer {
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid rgb(232 199 140 / .3);
+  background: #050b16;
+}
+body:not(:has(.koa-home)) .site-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+body:not(:has(.koa-home)) .site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.6rem;
+  margin-bottom: 2rem;
+}
+body:not(:has(.koa-home)) .site-footer nav a { padding: .3rem 0; }
+body:not(:has(.koa-home)) .footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(232 199 140 / .25);
+}

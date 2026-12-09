@@ -15,7 +15,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
     <section className="koa-interior-content" lang="en">
       <div className="koa-interior-heading"><div><p className="eyebrow">Get in touch</p><h2>Start a conversation.</h2><p>Tell us how we can help. Please leave sensitive personal information out of your message.</p></div></div>
       <div className="koa-contact-grid">
-        <AsyncForm endpoint="/api/contact" messages={messages} className="koa-contact-form" successMessage="Your message was received by KOA’s contact queue.">
+        <AsyncForm endpoint="/api/contact" messages={messages} className="koa-contact-form" submitLabel="Send message" successMessage="Your message was received by KOA’s contact queue.">
           <div className="koa-contact-fields">
             <Input name="name" label="Your name" required maxLength={160} autoComplete="name" />
             <Input name="email" label="Email address" type="email" required autoComplete="email" />
