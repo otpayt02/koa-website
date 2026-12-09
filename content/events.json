@@ -1,0 +1,32 @@
+[
+  {
+    "id": "nyap-2027-registration",
+    "title": "NYAP 2027 — registration deadline",
+    "startsAt": "2027-02-28",
+    "description": "Apply for the third National Youth Advocacy Program. No closing time is specified by the registration form.",
+    "allDay": true,
+    "scope": "nationwide",
+    "sourceUrl": "https://forms.cloud.microsoft/r/zNcxH40y3D"
+  },
+  {
+    "id": "nyap-2027-training",
+    "title": "NYAP 2027 — in-person leadership & advocacy training",
+    "startsAt": "2027-07-17",
+    "endsAt": "2027-07-18",
+    "location": "Washington, D.C.",
+    "description": "Two days of in-person leadership development and advocacy training. Part of the KOA-wide program with U.S. Campaign for Burma and California Karen Youth Connection. Daily times and venue are not yet specified.",
+    "allDay": true,
+    "scope": "nationwide",
+    "sourceUrl": "https://forms.cloud.microsoft/r/zNcxH40y3D"
+  },
+  {
+    "id": "nyap-2027-congress",
+    "title": "NYAP 2027 — congressional office visits",
+    "startsAt": "2027-07-19",
+    "location": "Washington, D.C.",
+    "description": "Congressional office visits following the July 17–18 training. Visit times are not specified in the registration form.",
+    "allDay": true,
+    "scope": "nationwide",
+    "sourceUrl": "https://forms.cloud.microsoft/r/zNcxH40y3D"
+  }
+]

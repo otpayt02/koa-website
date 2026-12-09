@@ -39,8 +39,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="section-action"><Button href={`/${lang}/dictionary`}>{m.explore} {m.dictionary}</Button><Button href={`/${lang}/contribute`} variant="quiet">Share a word or recording</Button></div>
       </Section>
 
-      <Section tone="ink" eyebrow="This month" title={homeCopy.sections.community} intro="Ways to learn, connect, and take part—wherever you live.">
-        <div className="event-list"><article><time dateTime="2026-08-22"><strong>22</strong>Aug</time><div><p className="eyebrow">Online · National</p><h3>Language contributor orientation</h3><p>Learn how community definitions and recordings move through review.</p></div><Link className="text-link" href={`/${lang}/contribute`}>Join orientation</Link></article><article><time dateTime="2026-09-05"><strong>05</strong>Sep</time><div><p className="eyebrow">Omaha, Nebraska</p><h3>Youth civic leadership workshop</h3><p>A practical day of public-system learning and community action.</p></div><Link className="text-link" href={`/${lang}/community`}>Event details</Link></article></div>
+      <Section tone="ink" eyebrow="News and events" title={homeCopy.sections.community} intro="Find confirmed dates and announcements from KOA.">
+        <div className="section-action">
+          <Button href={`/${lang}/events`}>View events</Button>
+          <Button href={`/${lang}/news`} variant="secondary">Read KOA news</Button>
+        </div>
       </Section>
     </>
   );

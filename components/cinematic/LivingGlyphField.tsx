@@ -214,7 +214,7 @@ export function LivingGlyphField({
             baseOpacity: 0.045 + seeded(index, 74) * 0.07,
             lifePhase: seeded(index, 75),
             lifeDurationMs: 7000 + seeded(index, 76) * 13000,
-            nextTargetAtMs: 900 + seeded(index, 77) * 5000,
+            nextTargetAtMs: startedAt + 900 + seeded(index, 77) * 5000,
           });
         });
         canvas.dataset.ambientSignature = ambientParticlesRef.current

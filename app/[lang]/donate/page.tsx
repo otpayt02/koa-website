@@ -1,2 +1,25 @@
-import { KoaContentPage, KoaSection, Unconfirmed } from "@/components/KoaContentPage";
-export default function DonatePage() { return <KoaContentPage eyebrow="Support KOA" title="Your support funds the whole mission." intro="Gifts to KOA go directly toward resettlement support, cultural programming, youth leadership, and advocacy travel to Washington, D.C."><KoaSection title="Choose your gift"><div className="donation-amounts"><button>$25</button><button>$50</button><button>$100</button><button>$250</button></div><p><Unconfirmed>Connect this form to a payment processor such as Stripe, PayPal Giving, or Donorbox before publishing.</Unconfirmed></p></KoaSection><KoaSection title="Where your gift goes"><div className="feature-grid feature-grid--2"><article><h3>Resettlement support</h3><p>Case navigation and direct family assistance.</p></article><article><h3>Cultural preservation</h3><p>Karen New Year, language classes, and community events.</p></article><article><h3>Youth advocacy</h3><p>National Youth Advocacy Program training and mentorship.</p></article><article><h3>Federal advocacy</h3><p>Travel and staff time for congressional engagement, including work on the BRAVE Burma Act.</p></article></div></KoaSection><KoaSection title="Other ways to give"><p>In-kind or planned gifts: contact us to discuss.</p><p><Unconfirmed>Mailing address, employer matching instructions, and recurring-giving details to be added.</Unconfirmed></p><p><Unconfirmed>501(c)(3) tax-exemption language and EIN to be confirmed.</Unconfirmed></p></KoaSection></KoaContentPage>; }
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Button } from "@/components/Button";
+import { isLang } from "@/components/i18n";
+import { PageHero } from "@/components/PageHero";
+import { Section } from "@/components/Section";
+
+export const metadata: Metadata = {
+  title: "Support KOA",
+  description: "Contact the Karen Organization of America about ways to support its work.",
+};
+
+export default async function DonatePage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+
+  return (
+    <>
+      <PageHero eyebrow="Support KOA" title="Help sustain KOA’s work." description="Find out how you can support Karen language, cultural preservation, youth leadership, and advocacy." compact />
+      <Section title="Ways to give" intro="Online giving is currently unavailable. Contact KOA to ask about giving, in-kind support, or volunteering.">
+        <Button href={`/${lang}/contact`}>Contact KOA</Button>
+      </Section>
+    </>
+  );
+}

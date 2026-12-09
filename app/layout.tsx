@@ -4,20 +4,13 @@ import "./cinematic-landing.css";
 import "./restored.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://karen-organization-of-america.oliverp789.chatgpt.site"),
+  metadataBase: new URL("https://koamerica.org"),
   title: {
     default: "Karen Organization of America | Many places. One community.",
     template: "%s | Karen Organization of America",
   },
   description:
     "A national home for Karen communities to lead, connect, and act together.",
-  alternates: {
-    canonical: "/en",
-    languages: {
-      en: "/en",
-      "ksw-US": "/karen",
-    },
-  },
   icons: {
     icon: "/koa/assets/koa-logo.png",
     shortcut: "/koa/assets/koa-logo.png",
