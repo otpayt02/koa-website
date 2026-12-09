@@ -60,9 +60,11 @@ test("community adopts the landing atmosphere without duplicating its seal mark"
   assert.match(css, /\.community-current\s*\{/);
 });
 
-test("bilingual header breathes and expands labels without replacing menu behavior", () => {
+test("bilingual header retains scroll motion and an accessible navigation disclosure", () => {
   assert.match(header, /data-breathing-header/);
-  assert.match(header, /nav-dropdown__detail/);
   assert.match(css, /\.site-header\[data-breathing-header\]/);
-  assert.match(css, /\.nav-dropdown__trigger:hover[\s\S]*\.nav-dropdown__detail/);
+  assert.match(header, /aria-controls="site-navigation"/);
+  assert.match(header, /aria-expanded=\{open\}/);
+  assert.match(header, /aria-current=\{pathname === href \? "page" : undefined\}/);
+  assert.match(header, /event\.key !== "Escape"[\s\S]*menuButton\.current\?\.focus\(\)/);
 });
