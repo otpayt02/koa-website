@@ -1,50 +1,105 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/Button";
-import { Card } from "@/components/Card";
-import { CinematicHome } from "@/components/CinematicHome";
-import { dictionaryEntries } from "@/components/data";
-import { DictionaryEntry } from "@/components/DictionaryEntry";
-import { getMessages, isLang } from "@/components/i18n";
-import { Section } from "@/components/Section";
-import homeCopyCatalog from "@/content/koa-home-copy.json";
+import { notFound } from "next/navigation";
+import { HeritageGlyphMark } from "@/components/cinematic/HeritageGlyphMark";
+import { SealAssembly } from "@/components/cinematic/SealAssembly";
+import { KOAHomePillars } from "@/components/KOAHomePillars";
+import { isLang } from "@/components/i18n";
+import events from "@/content/events.json";
+import news from "@/content/news.json";
+import karenMessages from "@/messages/ksw.json";
+import "./home.css";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "America's home for the Karen community. Providing, combining, and inviting a national Karen voice.",
+  description: "Standing with the Karen community in America and along the border.",
 };
 
+const dateLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+const easternDay = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "America/New_York" });
+
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang: value } = await params;
-  if (!isLang(value)) return null;
-  const lang = value;
-  const m = getMessages(lang);
-  const homeCopy = lang === "ksw" ? homeCopyCatalog.ksw : homeCopyCatalog.en;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+
+  const today = easternDay.format(new Date());
+  const upcoming = events
+    .filter((event) => (event.endsAt ?? event.startsAt).slice(0, 10) >= today)
+    .sort((first, second) => first.startsAt.localeCompare(second.startsAt))
+    .slice(0, 3);
+  const [featured, ...otherNews] = [...news].sort((first, second) => second.date.localeCompare(first.date));
+
   return (
-    <>
-      <CinematicHome lang={lang} messages={m} />
-
-      <Section eyebrow="Our purpose · ပတၢ်ပညိၣ်" title={homeCopy.sections.purpose} intro={lang === "ksw" ? "KOA ဆဲးကျိးပှၤတဝၢ၊ ကတိၤခဲပှၤတဖၣ်အဂီၢ်၊ ဒီးဟ့ၣ်တၢ်သ့တၢ်ဘၣ်လၢကတီခိၣ်ရိၣ်မဲ။" : "KOA connects Karen communities, advocates for justice, and gives people practical pathways to participate and lead."}>
-        <div className="feature-grid feature-grid--3">
-          <Card><span className="card-number">01</span><h3>Civic education</h3><p>Understand public systems, grow youth leadership, and turn community priorities into action.</p><Link className="text-link" href={`/${lang}/services`}>Explore programs</Link></Card>
-          <Card><span className="card-number">02</span><h3>Language access</h3><p>Find community-reviewed words and request trusted Karen translation or interpretation.</p><Link className="text-link" href={`/${lang}/translation`}>Find language support</Link></Card>
-          <Card><span className="card-number">03</span><h3>Community care</h3><p>Share ideas, volunteer, partner, or give so resources move where they matter most.</p><Link className="text-link" href={`/${lang}/collaborate`}>Take part</Link></Card>
+    <div className="koa-home" lang="en">
+      <section className="koa-home__hero" aria-labelledby="koa-home-title">
+        <img className="koa-home__hero-photo" src="/koa/facebook/capitol-advocacy-day-2017-enhanced.webp" alt="" fetchPriority="high" />
+        <div className="koa-home__hero-inner">
+          <div className="koa-home__identity">
+            <div className="koa-home__mark" aria-hidden="true">
+              <HeritageGlyphMark />
+              <div className="koa-home__seal"><SealAssembly rotation={0} /></div>
+            </div>
+            <h1 id="koa-home-title">Karen Organization of America</h1>
+            <p className="koa-home__karen-name" lang="ksw">{karenMessages.siteName}</p>
+          </div>
+          <div className="koa-home__hero-bottom">
+            <p className="koa-home__tagline">Standing with the Karen community<br />in America and along the border.</p>
+            <nav aria-label="On this page" className="koa-home__jump-links">
+              <a href="#koa-pillars">Our work</a>
+              <a href="#koa-dates">Upcoming dates</a>
+              <a href="#koa-featured-news">Featured news</a>
+            </nav>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <section className="image-story"><figure className="image-story__media koa-photo"><img src="/koa/facebook/washington-advocacy-group-facebook.jpg" alt="KOAmerica advocacy trip participants pose in a hallway with flags behind them." loading="lazy" /><figcaption>KOAmerica education and advocacy trip to Washington, D.C.; photo posted July 23, 2026. <a href="https://www.facebook.com/photo.php?fbid=1347042117617648&set=pb.100069356176379.-2207520000&type=3">Photo source</a></figcaption></figure><div className="image-story__copy"><p className="eyebrow">Community-led advocacy · July 2026</p><h2>Knowledge becomes a voice in the room.</h2><p>KOAmerica reported that more than 35 youth and community leaders visited Washington, D.C., for education and advocacy conversations.</p><Button href={`/${lang}/advocacy`} variant="secondary">See the advocacy work</Button></div></section>
-
-      <Section tone="cream" eyebrow="Living language · ကညီကျိာ်" title={homeCopy.sections.language} intro="Every published entry preserves who contributed, who reviewed it, and how the language is used.">
-        <div className="dictionary-grid">{dictionaryEntries.slice(0, 3).map((entry) => <DictionaryEntry key={entry.id} entry={entry} lang={lang} compact />)}</div>
-        <div className="section-action"><Button href={`/${lang}/dictionary`}>{m.explore} {m.dictionary}</Button><Button href={`/${lang}/contribute`} variant="quiet">Share a word or recording</Button></div>
-      </Section>
-
-      <Section tone="ink" eyebrow="News and events" title={homeCopy.sections.community} intro="Find confirmed dates and announcements from KOA.">
-        <div className="section-action">
-          <Button href={`/${lang}/events`}>View events</Button>
-          <Button href={`/${lang}/news`} variant="secondary">Read KOA news</Button>
+      <div className="koa-home__chapter koa-home__intro">
+        <p>Preserving Karen language across generations, keeping our cultural identity strong, and giving voice to people in Kawthoolei and Burma through advocacy in Washington.</p>
+        <div className="koa-home__actions">
+          <Link className="koa-home__button" href={`/${lang}/donate`}>Support our work</Link>
+          <Link className="koa-home__button koa-home__button--outline" href={`/${lang}/services`}>Get involved</Link>
         </div>
-      </Section>
-    </>
+      </div>
+
+      <KOAHomePillars lang={lang} />
+
+      <div className="koa-home__chapter koa-home__dispatch">
+        <section id="koa-dates" aria-labelledby="koa-dates-title">
+          <h2 id="koa-dates-title">Upcoming dates</h2>
+          {upcoming.length ? (
+            <ul className="koa-home__dates-list">
+              {upcoming.map((event) => (
+                <li key={event.id}>
+                  <div className="koa-home__date">
+                    <time dateTime={event.startsAt}>{dateLabel.format(new Date(event.startsAt))}</time>
+                    {event.endsAt && <> – <time dateTime={event.endsAt}>{dateLabel.format(new Date(event.endsAt))}</time></>}
+                  </div>
+                  <h3><Link className="koa-home__text-link" href={`/${lang}/events#${event.id}`}>{event.title}</Link></h3>
+                  {event.location && <p>{event.location}</p>}
+                </li>
+              ))}
+            </ul>
+          ) : <p>No upcoming dates are listed. Check the calendar for announcements.</p>}
+          <Link className="koa-home__button koa-home__button--outline" href={`/${lang}/events`}>View the events calendar</Link>
+        </section>
+        <section id="koa-featured-news" aria-labelledby="koa-news-title">
+          <h2 id="koa-news-title">Featured news</h2>
+          {featured ? (
+            <article className="koa-home__feature">
+              <time className="koa-home__date" dateTime={featured.date}>{dateLabel.format(new Date(featured.date))}</time>
+              <h3><Link className="koa-home__text-link" href={`/${lang}/news#${featured.id}`}>{featured.title}</Link></h3>
+              <p>{featured.summary}</p>
+              {featured.registrationUrl && <a className="koa-home__text-link koa-home__register" href={featured.registrationUrl}>View program details and register</a>}
+            </article>
+          ) : <p>Check KOA News for the next announcement.</p>}
+          {otherNews.slice(0, 1).map((story) => (
+            <p className="koa-home__more-news" key={story.id}><Link className="koa-home__text-link" href={`/${lang}/news#${story.id}`}>{story.title}</Link></p>
+          ))}
+          <Link className="koa-home__button koa-home__button--outline" href={`/${lang}/news`}>See all KOA news</Link>
+        </section>
+      </div>
+    </div>
   );
 }
