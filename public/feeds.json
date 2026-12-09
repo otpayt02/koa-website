@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:53:15.545Z",
+  "generated_at": "2026-12-09T01:04:14.940Z",
   "sources": [
     "MCARI",
     "Karen News",
@@ -34,6 +34,11 @@
     },
     {
       "source": "Karen News",
+      "title": "Myanmar Junta steps up airstrikes as fighting intensifies in southern Myawaddy",
+      "link": "https://karennews.org/2026/12/myanmar-junta-steps-up-airstrikes-as-fighting-intensifies-in-southern-myawaddy/"
+    },
+    {
+      "source": "Karen News",
       "title": "Myanmar Junta offensives, airstrikes force 20 KECD schools to close in Kyaikto",
       "link": "https://karennews.org/2026/12/myanmar-junta-offensives-airstrikes-force-20-kecd-schools-to-close-in-kyaikto/"
     },
@@ -61,11 +66,6 @@
       "source": "Karen News",
       "title": "Karen Armed Group Detains 29 Undocumented Foreign Nationals in Myanmar Border Town",
       "link": "https://karennews.org/2026/11/karen-armed-group-detains-29-undocumented-foreign-nationals-in-myanmar-border-town/"
-    },
-    {
-      "source": "Karen News",
-      "title": "KNU Says It Will Join Thai-Brokered Junta Talks Only Through Resistance Coalition",
-      "link": "https://karennews.org/2026/11/knu-says-it-will-join-thai-brokered-junta-talks-only-through-resistance-coalition/"
     }
   ]
 }
