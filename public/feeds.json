@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T05:23:05.170Z",
+  "generated_at": "2026-12-15T11:46:02.459Z",
   "sources": [
     "MCARI",
     "Karen News",
@@ -34,6 +34,11 @@
     },
     {
       "source": "Karen News",
+      "title": "KNU designates Indigenous-managed conservation area in Southern Myanmar's Tanintharyi Region",
+      "link": "https://karennews.org/2026/12/knu-designates-indigenous-managed-conservation-area-in-southern-myanmars-tanintharyi-region/"
+    },
+    {
+      "source": "Karen News",
       "title": "Karen women group expands safe house network for violence survivors to 15",
       "link": "https://karennews.org/2026/12/karen-women-group-expands-safe-house-network-for-violence-survivors-to-15/"
     },
@@ -56,11 +61,6 @@
       "source": "Karen News",
       "title": "Myanmar Junta Raids Scam Compounds in Myawaddy; Thai Authorities Arrest 41 Fleeing Workers",
       "link": "https://karennews.org/2026/12/myanmar-junta-raids-scam-compounds-in-myawaddy-thai-authorities-arrest-41-fleeing-workers/"
-    },
-    {
-      "source": "Karen News",
-      "title": "Scam Relocation Services Emerge Along Thai-Karen Border as Human Trafficking Continues",
-      "link": "https://karennews.org/2026/11/scam-relocation-services-emerge-along-thai-karen-border-as-human-trafficking-continues/"
     }
   ]
 }
