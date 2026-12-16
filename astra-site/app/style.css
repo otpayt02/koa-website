@@ -1,0 +1,51 @@
+*{box-sizing:border-box;border-radius:0}
+:root{--navy:#0b2138;--gold:#e4be80;--paper:#f7f4eb;--red:#842739}
+body{margin:0;background:var(--paper);color:var(--navy);font:18px/1.5 Georgia,serif}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:6px}
+:focus-visible{outline:3px solid #be8439;outline-offset:4px}
+.skip{position:absolute;top:-100px;background:white;padding:15px;z-index:4}
+.skip:focus{top:0}
+header,footer,.hero{background:var(--navy);color:var(--paper);position:relative}
+header,nav,.brand,footer,article,.index a{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+header{padding:20px 5vw;border-bottom:1px solid #ffffff45}
+.brand{line-height:1.1;gap:12px}
+nav,.down,label,form button,footer a{font:15px/1.6 Arial,sans-serif}
+nav{flex-wrap:wrap;gap:1.8vw}
+[aria-current],.hero small,footer a{color:var(--gold)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{--progress:0;min-height:85svh;display:grid;grid-template-columns:60% 40%;align-items:center;padding:7vw;overflow:hidden;border-bottom:8px solid var(--red)}
+.lead,footer>*:not(canvas){position:relative;z-index:1}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(54px,8.8vw,158px);line-height:.99;letter-spacing:-.055em;margin:32px 0 50px;overflow-wrap:break-word}
+em{color:var(--gold)}
+.stamp{width:98%;height:auto;object-fit:contain;transform:translateY(calc(var(--progress)*20vh)) scale(calc(1 - var(--progress)*.38)) rotate(calc(var(--progress)*-12deg))}
+small,article span{font:600 12px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.down{display:inline-block;border-bottom:1px solid;padding-bottom:6px}
+#content{padding:8vw 7vw}
+#content>small{display:block;color:var(--red);margin-bottom:36px}
+article,.index a{border-top:1px solid #b3ae9e;padding:32px 0}
+h2,.index a,article button{font:400 clamp(28px,4vw,64px)/1.14 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+article button{color:inherit;text-align:left;border:0;padding:0;background:none}
+article span{color:var(--red);text-transform:none;letter-spacing:.05em}
+.index b{margin-left:auto;font:28px Arial;color:var(--red)}
+.index a:hover{color:var(--red)}
+#content .down{margin-top:44px}
+form{max-width:680px;margin-top:44px}
+label{display:block;text-transform:capitalize;margin-bottom:24px}
+input,textarea{display:block;width:100%;padding:14px;margin-top:6px;color:inherit;background:transparent;font:18px Georgia;border:1px solid #696962}
+[hidden]{display:none}
+form button{background:var(--red);color:white;border:none;padding:14px 28px;cursor:pointer}
+p{margin-top:18px;color:var(--red)}
+footer{padding:7vw;align-items:end}
+footer h2{max-width:15ch;margin:24px 0}
+@media(max-width:960px){
+header,footer,article{flex-direction:column;align-items:start}
+nav{justify-content:start;gap:12px 22px}
+.hero{grid-template-columns:100%;gap:40px;padding-block:60px}
+.stamp{width:min(72vw,340px);justify-self:center;transform:scale(calc(1 - var(--progress)*.25))}
+h1{font-size:11.8vw}
+.index a{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.stamp{transform:none}}
