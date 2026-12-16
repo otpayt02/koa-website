@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T11:46:02.459Z",
+  "generated_at": "2026-12-16T07:14:14.095Z",
   "sources": [
     "MCARI",
     "Karen News",
@@ -34,6 +34,11 @@
     },
     {
       "source": "Karen News",
+      "title": "KNPC plans to mediate talks between KNU and junta",
+      "link": "https://karennews.org/2026/12/knpc-plans-to-mediate-talks-between-knu-and-junta/"
+    },
+    {
+      "source": "Karen News",
       "title": "KNU designates Indigenous-managed conservation area in Southern Myanmar's Tanintharyi Region",
       "link": "https://karennews.org/2026/12/knu-designates-indigenous-managed-conservation-area-in-southern-myanmars-tanintharyi-region/"
     },
@@ -56,11 +61,6 @@
       "source": "Karen News",
       "title": "Myanmar Junta offensives, airstrikes force 20 KECD schools to close in Kyaikto",
       "link": "https://karennews.org/2026/12/myanmar-junta-offensives-airstrikes-force-20-kecd-schools-to-close-in-kyaikto/"
-    },
-    {
-      "source": "Karen News",
-      "title": "Myanmar Junta Raids Scam Compounds in Myawaddy; Thai Authorities Arrest 41 Fleeing Workers",
-      "link": "https://karennews.org/2026/12/myanmar-junta-raids-scam-compounds-in-myawaddy-thai-authorities-arrest-41-fleeing-workers/"
     }
   ]
 }
