@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:57:56.385Z",
+  "generated_at": "2026-12-21T22:18:31.620Z",
   "sources": [
     "MCARI",
     "Karen News",
@@ -34,6 +34,11 @@
     },
     {
       "source": "Karen News",
+      "title": "Myanmar junta demands troop and weapons lists from Karen National Army",
+      "link": "https://karennews.org/2026/12/myanmar-junta-demands-troop-and-weapons-lists-from-karen-national-army/"
+    },
+    {
+      "source": "Karen News",
       "title": "Children as young as 13 using drugs in Karen State, KHRG warns",
       "link": "https://karennews.org/2026/12/children-as-young-as-13-using-drugs-in-karen-state-khrg-warns/"
     },
@@ -61,11 +66,6 @@
       "source": "Karen News",
       "title": "Human rights groups urge international community to cut ties with junta",
       "link": "https://karennews.org/2026/12/human-rights-groups-urge-international-community-to-cut-ties-with-junta/"
-    },
-    {
-      "source": "Karen News",
-      "title": "Myanmar Junta steps up airstrikes as fighting intensifies in southern Myawaddy",
-      "link": "https://karennews.org/2026/12/myanmar-junta-steps-up-airstrikes-as-fighting-intensifies-in-southern-myawaddy/"
     }
   ]
 }
